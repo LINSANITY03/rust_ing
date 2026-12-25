@@ -94,6 +94,16 @@ fn main() {
 
         count += 1;
     }
-    println!("End count = {}", count);
-}
+    println!("End count = {}\n", count);
 
+    // using a while loop with a condition
+    let mut number = 3;
+
+    while number != 0 {
+        println!("{}", number);
+
+        number -= 1;
+    }
+
+    println!("LIFTOFF!!!\n");
+}

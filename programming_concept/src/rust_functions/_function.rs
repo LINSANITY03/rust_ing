@@ -106,4 +106,48 @@ fn main() {
     }
 
     println!("LIFTOFF!!!\n");
+
+    // using while loop over a collection
+
+    let a = [10, 20, 30, 40, 50];
+
+    let start = Instant::now();
+    let mut index = 0;
+
+    // its error prone because of hardcoding, more runtime for conditional checks
+    while index < 5 {
+        println!("the value is: {}", a[index]);
+
+        index += 1;
+    }
+
+    let duration_while = start.elapsed();
+
+    // using each element for loop
+
+    let start = Instant::now();
+
+    for element in a {
+        println!("the value is: {}", element);
+    }
+
+    let duration_for = start.elapsed();
+
+    println!("While loop execution time: {:?}", duration_while);
+    println!("For loop execution time: {:?}", duration_for);
+    println!("\n");
+
+    // this process has no index bugs.
+    // no runtime condition checking.
+    // can change range, easily only one place.
+    // easier to understand than while loop.
+
+    let start = Instant::now();
+
+    for number in (1..10).rev() {
+        println!("{}", number);
+    }
+
+    let duration_countdown = start.elapsed();
+    println!("countdown loop execution time: {:?}", duration_countdown);
 }

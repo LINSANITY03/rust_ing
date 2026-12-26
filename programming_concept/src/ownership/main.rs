@@ -26,4 +26,19 @@ fn main(){
     word = String::from("ahoy"); // heap data for hello will be invalid and out of scope
 
     println!("{}", word);
+
+    // interacting with clone
+    let s1 = String::from("hello");
+    let s2 = s1.clone();
+
+    println!("s1 = {}, s2 = {}", s1, s2);
+    // we can get the pointer value of the string that is stored in the stack by using &
+    println!("Memory address of s1: {:p} and s2: {:p}\n", s1.as_ptr(), s2.as_ptr()); // shows that its a different copy with its own address
+
+    let x = 5;
+    let y = x;
+    // since the value belong to stack and size are known at compile time,
+    // rust makes the copies of actual value valid.
+    // Anthing that belong to stack follow this properties.
+    println!("x = {:p}, y = {:p}", &x, &y);
 } // scope for s is finished and calls function drop, s is no longer valid.

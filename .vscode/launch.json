@@ -1,0 +1,21 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "name": "Debug functionality",
+    "type": "lldb",
+    "request": "launch",
+    "cargo": {
+        "args": [
+            "build",
+            "--bin",
+            "functionality"
+        ],
+        "filter": {
+            "name": "functionality",
+            "kind": "bin"
+        }
+    },
+    "args": [],
+    "cwd": "${workspaceFolder}"
+}

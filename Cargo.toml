@@ -3,4 +3,8 @@ name = "hello_cargo"
 version = "0.1.0"
 edition = "2024"
 
+[[bin]]
+name = "functionality"
+path = "programming_concept/src/ownership/functionality.rs"
+
 [dependencies]

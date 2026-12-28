@@ -10,6 +10,16 @@ fn main(){
     let s3 = takes_and_gives_back(s2); // gives ownership to its s3
     println!("stack address of s3: {:p}", &s3);
     println!("memory address of s3: {:p}\n", s3.as_ptr());
+
+    let s4 = String::from("hello");
+    println!("stack address of s4: {:p}", &s4);
+    println!("memory address of s4: {:p}\n", s4.as_ptr());
+
+    let (s5, length) = calculate_length(s4);
+    println!("stack address of s5: {:p}", &s5);
+    println!("memory address of s5: {:p}\n", s5.as_ptr());
+
+    println!("The length of '{}' is {}.", s5, length);
 }
 
 fn gives_ownership() -> String {
@@ -27,4 +37,10 @@ fn takes_and_gives_back(a_string: String) -> String {
     println!("stack address of some_string: {:p}", &a_string);
     println!("memory address of a_string: {:p}", a_string.as_ptr());
     a_string
+}
+
+fn calculate_length(s: String) -> (String, usize) {
+    let length = s.len();
+
+    (s, length) // multiple value return using tuple
 }

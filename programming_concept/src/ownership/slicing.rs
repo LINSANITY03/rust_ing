@@ -59,5 +59,11 @@ fn main() {
     // this works too, without the slice syntax!
     let word = first_word(my_string_literal);
 
-    println!("the first word is {}", word);   
+    println!("the first word is {}", word);
+
+    let a = [1, 2, 3, 4, 5];
+
+    let slice = &a[1..3];
+
+    assert_eq!(slice, &[2, 3]);
 }
